@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Finger Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Kamera-Berechtigung ────────────────────────────────────────────── -->
+  <div id="permission-screen">
+    <h1>Finger Counter</h1>
+    <p>Zeige deine Hand in die Kamera – die App erkennt in Echtzeit, wie viele Finger du hochhältst.</p>
+    <button id="start-btn">Kamera starten</button>
+  </div>
+
+  <!-- ── Ladescreen ─────────────────────────────────────────────────────── -->
+  <div id="loading-screen" class="hidden">
+    <div class="spinner"></div>
+    <p>Modell wird geladen…</p>
+  </div>
+
+  <!-- ── Hauptszene ─────────────────────────────────────────────────────── -->
+  <div id="scene">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <div id="hud">
+      <div id="header">
+        <div class="dot-pulse"></div>
+        <span id="header-label">Live · Handerkennung</span>
+      </div>
+
+      <div id="counter-wrap">
+        <div id="counter">–</div>
+        <div id="counter-label">Finger</div>
+      </div>
+
+      <div id="bottom-bar">
+        <div id="hands-info">0 Hände erkannt</div>
+        <div id="hint">Halte deine Hand<br>offen in die Kamera</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MediaPipe (vanilla JS, kein Framework) ─────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
